@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ss-aero-lib"
+description = "Rocket aerodynamic analysis library"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "almostlight" }]
+keywords = ["aerodynamics", "rocketry", "rasaero", "flight-simulation"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/almostlight/SSAeroLib"
+Repository = "https://github.com/almostlight/SSAeroLib"
+Issues = "https://github.com/almostlight/SSAeroLib/issues"
+
+[project.scripts]
+rasaero-validate = "ss_aero_lib.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ss_aero_lib.__version__" }
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ss_aero_lib"]
+
+[tool.setuptools.package-data]
+ss_aero_lib = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+# Keep the engine's module shape and comment text intact; lint for
+# real problems, not style churn.
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "RUF"]

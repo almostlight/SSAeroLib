@@ -1,0 +1,20 @@
+{
+  "reference_aoa_lag_rows": 1,
+  "check": {
+    "cd": {
+      "atol": 0.00175,
+      "rtol": 0,
+      "max_exceedances": 3
+    },
+    "cl": {
+      "atol": 0.0003,
+      "rtol": 0,
+      "max_exceedances": 3
+    },
+    "cp": {
+      "atol": 0.0001,
+      "rtol": 0.00005,
+      "max_exceedances": 3
+    }
+  }
+}

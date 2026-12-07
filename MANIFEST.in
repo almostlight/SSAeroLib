@@ -1,0 +1,14 @@
+# Ship what the test suite needs so the sdist is self-verifying:
+# tests/test_replays.py drives run-example.py over the replay example.
+#
+# Explicit includes rather than "graft examples": the example folder also
+# holds generated output (single-stage_ssaerolib.csv is written by
+# run-example.py) and RASAero II's own debug dump, neither of which is an
+# input. Listing inputs by name keeps the sdist identical on every
+# platform.
+include CHANGELOG.md
+include run-example.py
+include examples/single-stage/example.CDX1
+include examples/single-stage/example.CSV
+include examples/single-stage/example.eng
+include examples/single-stage/example.json
