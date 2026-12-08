@@ -15,6 +15,7 @@ from .flutter import (
     flutter_mach,
 )
 from .loader import load_design, load_ras, load_ras_string
+from .mass import MassItem
 from .ork import load_ork, load_ork_string
 from .parts import FinSet, Part
 from .propulsion import (
@@ -41,6 +42,7 @@ __all__ = [
     "FinGeometry",
     "FinSet",
     "MassComponent",
+    "MassItem",
     "MotorInstance",
     "Part",
     "PropellantPoint",

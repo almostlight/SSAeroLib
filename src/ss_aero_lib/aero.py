@@ -56,6 +56,16 @@ class RocketModel:
         self.atmos: Atmosphere = Atmosphere()
         self.mach_alt_table: list[tuple[float, float]] = []          # (mach, alt)
 
+        # OpenRocket import extras (see mass.py / ork.py): the airframe
+        # mass and CG the file's own component data yields, and the motors
+        # the design mounts as (designation, CG station in inches) - their
+        # mass is in the .eng data, not the .ork
+        self.ork_warnings: list[str] = []
+        self.mass_items: list = []              # mass.MassItem records, SI
+        self.airframe_mass_lb: float = 0.0
+        self.airframe_cg_in: float = 0.0        # from the nose tip
+        self.mounted_motors: list[tuple[str, float]] = []
+
         self.viscous_crossflow: bool = False
         self.roughness: float = 0.0
         self.forced_turbulent: bool = False
