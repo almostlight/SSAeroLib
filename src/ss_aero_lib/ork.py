@@ -60,8 +60,8 @@ import zipfile
 from os import PathLike
 from typing import Optional, Union
 
-from .aero import RocketModel
 from . import mass as masslib
+from .aero import RocketModel
 from .mass import KG_TO_LB, MassItem, summarize
 from .parts import FinSet, Part
 
