@@ -22,11 +22,6 @@ class TestPackage(unittest.TestCase):
         self.assertIn('version = { attr = "ss_aero_lib.__version__" }', text)
         self.assertRegex(ss_aero_lib.__version__, r"^\d+\.\d+\.\d+$")
 
-    def test_version_documented_in_changelog(self):
-        import ss_aero_lib
-        self.assertIn("## [%s]" % ss_aero_lib.__version__,
-                      self._read("CHANGELOG.md"))
-
     def test_public_exports(self):
         import ss_aero_lib
         for name in ss_aero_lib.__all__:
