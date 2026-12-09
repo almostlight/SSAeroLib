@@ -81,13 +81,16 @@ NOSE_SHAPES = {
 }
 NOSE_DEFAULT = "Tangent Ogive"
 
-# OpenRocket fin cross-section -> engine cross-section. The engine has
-# no airfoil section; Rounded is the closest physical approximation
-# (same choice as the team's ork2cdx1 converter).
+# OpenRocket fin cross-section -> engine cross-section. OpenRocket's
+# "airfoil" is a rounded leading edge with a tapered trailing edge,
+# which is the section the engine calls Subsonic NACA - the mapping
+# OpenRocket's own RASAero exporter makes (and the RockSim importer
+# makes here), so a design round-tripped through either tool keeps the
+# same fin.
 FIN_SECTIONS = {
     "square": "Square",
     "rounded": "Rounded",
-    "airfoil": "Rounded",
+    "airfoil": "Subsonic NACA",
     "diamond": "Double Wedge",
     "wedge": "Double Wedge",
     "hexagonal": "Hexagonal",

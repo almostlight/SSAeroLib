@@ -243,6 +243,34 @@ class TestFitFallbacks(unittest.TestCase):
         self.assertAlmostEqual(fins.fins.sweep_dist, 0.01, places=12)
 
 
+class TestFinCrossSections(unittest.TestCase):
+    """OpenRocket's three fin sections onto the engine's: its "airfoil"
+    is the engine's Subsonic NACA, the mapping OpenRocket's own RASAero
+    exporter makes."""
+
+    def section(self, crosssection):
+        from ss_aero_lib.ork import load_ork_string
+        doc = DEFINITION.replace("<crosssection>diamond</crosssection>",
+                                 "<crosssection>%s</crosssection>"
+                                 % crosssection)
+        model = load_ork_string(doc)
+        fins = next(p for p in model.parts if p.kind == "Fins")
+        return fins.fins
+
+    def test_the_three_openrocket_sections_map(self):
+        self.assertEqual(self.section("square").cross_section, "Square")
+        self.assertEqual(self.section("rounded").cross_section, "Rounded")
+        self.assertEqual(self.section("airfoil").cross_section,
+                         "Subsonic NACA")
+
+    def test_the_airfoil_carries_no_wedge_faces(self):
+        # fx1/fx3 are the LE/TE faces of the sharp sections; a NACA
+        # section has neither, so the loader leaves them at zero
+        fins = self.section("airfoil")
+        self.assertEqual(fins.fx1, 0.0)
+        self.assertEqual(fins.fx3, 0.0)
+
+
 class TestNozzleExitDia(unittest.TestCase):
     def test_param_sets_boattail_rear_dia(self):
         from ss_aero_lib.ork import load_ork_string
